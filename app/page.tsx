@@ -60,14 +60,13 @@ function CTAButton({ children, className = "", inverted = false }: { children: R
       href={CTA_HREF}
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2 }}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-10 py-4 text-lg font-bold cursor-pointer select-none ${
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-10 py-4 text-base sm:text-lg font-bold cursor-pointer select-none min-h-[52px] ${
         inverted
           ? "bg-white text-purple-800 hover:bg-purple-50"
           : "bg-purple-800 text-white hover:bg-purple-900"
       } ${className}`}
       style={{
         boxShadow: "var(--shadow-cta)",
-        fontSize: "18px",
         fontWeight: 700,
         borderRadius: "12px",
       }}
@@ -195,7 +194,7 @@ export default function HalasmilePage() {
             alt="هلاسمايل"
             width={140}
             height={40}
-            className="object-contain flex-shrink-0"
+            className="object-contain flex-shrink-0 w-24 sm:w-32 lg:w-36 h-auto"
             priority
           />
 
@@ -224,7 +223,7 @@ export default function HalasmilePage() {
             href={CTA_HREF}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
-            className="rounded-full px-5 py-2 text-sm font-bold cursor-pointer flex-shrink-0"
+            className="rounded-full px-5 py-2.5 text-sm font-bold cursor-pointer flex-shrink-0 min-h-[44px] flex items-center"
             style={{ background: "white", color: "#6B21A8", borderRadius: "9999px" }}
           >
             اطلب الآن
@@ -240,15 +239,15 @@ export default function HalasmilePage() {
         className="relative"
         style={{ background: "linear-gradient(to bottom, #FAF5FF, #ffffff)" }}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 lg:pt-8 lg:pb-20">
-          <div className="flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20">
+          <div className="flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-16">
 
             {/* Image column — main image + thumbnail strip */}
             <div className="w-full lg:w-1/2 flex flex-col gap-3">
               {/* Main display image */}
               <div
                 className="relative w-full overflow-hidden"
-                style={{ height: "clamp(340px, 55vw, 500px)", borderRadius: "20px", boxShadow: "var(--shadow-lg)" }}
+                style={{ height: "clamp(260px, 72vw, 500px)", borderRadius: "20px", boxShadow: "var(--shadow-lg)" }}
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -296,7 +295,7 @@ export default function HalasmilePage() {
                     onClick={() => setSelectedImg(i)}
                     className="relative flex-1 overflow-hidden cursor-pointer transition-opacity duration-200"
                     style={{
-                      height: "84px",
+                      height: "72px",
                       borderRadius: "10px",
                       outline: selectedImg === i ? "2.5px solid #6B21A8" : "2.5px solid transparent",
                       outlineOffset: "2px",
@@ -317,7 +316,7 @@ export default function HalasmilePage() {
             </div>
 
             {/* Text column (right on desktop) */}
-            <div className="w-full lg:w-1/2 flex flex-col gap-6 text-right">
+            <div className="w-full lg:w-1/2 flex flex-col gap-4 sm:gap-6 text-right">
               {/* Eyebrow badge — inline in RTL flows naturally to the right */}
               <div>
                 <span
@@ -342,8 +341,8 @@ export default function HalasmilePage() {
 
               {/* Subhead */}
               <p
-                className="text-xl leading-relaxed"
-                style={{ color: "#6B7280", fontSize: "20px", lineHeight: 1.7 }}
+                className="leading-relaxed"
+                style={{ color: "#6B7280", fontSize: "clamp(16px, 4vw, 20px)", lineHeight: 1.7 }}
               >
                 هناك سبب آخر. وله حل أبسط مما تتوقع.
               </p>
@@ -446,9 +445,9 @@ export default function HalasmilePage() {
                 </div>
               </div>
 
-              {/* CTA — inline-flex in RTL block naturally anchors to right */}
+              {/* CTA — full-width on mobile */}
               <div>
-                <CTAButton>
+                <CTAButton className="w-full sm:w-auto">
                   احصل على السيروم الآن ←
                 </CTAButton>
               </div>
@@ -473,7 +472,7 @@ export default function HalasmilePage() {
       </motion.div>
 
       {/* ── 04. Pain / Agitation Section ── */}
-      <Section className="bg-white py-16 lg:py-24">
+      <Section className="bg-white py-12 lg:py-24">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <h2
             className="font-black mb-8 text-center"
@@ -512,7 +511,7 @@ export default function HalasmilePage() {
 
       {/* ── 05. Mechanism / Epiphany Section ── */}
       <Section
-        className="py-16 lg:py-24"
+        className="py-12 lg:py-24"
         style={{ background: "#FAF5FF" } as React.CSSProperties}
       >
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
@@ -567,14 +566,14 @@ export default function HalasmilePage() {
       </Section>
 
       {/* ── 06. Product Intro Section ── */}
-      <Section className="bg-white py-16 lg:py-24">
+      <Section className="bg-white py-12 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
             {/* Image */}
             <div className="w-full lg:w-1/2 flex justify-center order-2 lg:order-1">
               <div
-                className="relative w-72 h-80 sm:w-80 sm:h-[400px] overflow-hidden"
+                className="relative w-full h-72 sm:w-80 sm:h-[400px] overflow-hidden"
                 style={{ borderRadius: "24px", boxShadow: "var(--shadow-md)" }}
               >
                 <Image
@@ -633,7 +632,7 @@ export default function HalasmilePage() {
 
       {/* ── 07. How To Use Section ── */}
       <Section
-        className="py-16 lg:py-24"
+        className="py-12 lg:py-24"
         style={{ background: "#F9FAFB" } as React.CSSProperties}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -699,7 +698,7 @@ export default function HalasmilePage() {
       </Section>
 
       {/* ── 08. Testimonials Section ── */}
-      <Section className="bg-white py-16 lg:py-24">
+      <Section className="bg-white py-12 lg:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <h2
             className="font-black mb-3 text-center"
@@ -732,12 +731,12 @@ export default function HalasmilePage() {
                 style={{ background: "#FAF5FF", borderRadius: "16px", boxShadow: "var(--shadow-sm)" }}
               >
                 {t.img && (
-                  <div className="relative w-full" style={{ height: "220px" }}>
+                  <div className="relative w-full aspect-[4/3] overflow-hidden">
                     <Image
                       src={t.img}
                       alt={`تقييم ${t.name}`}
                       fill
-                      className="object-cover object-top"
+                      className="object-cover object-center"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
@@ -764,7 +763,7 @@ export default function HalasmilePage() {
 
       {/* ── 09. Trust / Credibility Section ── */}
       <Section
-        className="py-16 lg:py-24"
+        className="py-12 lg:py-24"
         style={{ background: "#3B0764" } as React.CSSProperties}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -833,7 +832,7 @@ export default function HalasmilePage() {
 
       {/* ── 10. FAQ Section ── */}
       <Section
-        className="py-16 lg:py-24"
+        className="py-12 lg:py-24"
         style={{ background: "#F9FAFB" } as React.CSSProperties}
       >
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
@@ -872,7 +871,7 @@ export default function HalasmilePage() {
       </Section>
 
       {/* ── 11. Offer Stack Section ── */}
-      <Section className="bg-white py-16 lg:py-24">
+      <Section className="bg-white py-12 lg:py-24">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
           <h2
             className="font-black mb-8"
@@ -951,7 +950,7 @@ export default function HalasmilePage() {
 
       {/* ── 13. Final CTA Section ── */}
       <Section
-        className="py-24"
+        className="py-16 lg:py-24"
         style={{ background: "linear-gradient(135deg, #6B21A8 0%, #3B0764 100%)" } as React.CSSProperties}
       >
         <div className="max-w-xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6">
