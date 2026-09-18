@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — School To Medic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1A3A;
+    --navy-hover: #142763;
+    --gold: #FFC800;
+    --surface: #FFFFFF;
+    --canvas: #F4F5F8;
+    --text-primary: #111827;
+    --text-muted: #4B5563;
+
+    --radius-card: 16px;
+    --radius-control: 7px;
+    --shadow-soft: 0px 10px 25px rgba(0,0,0,0.06);
+
+    --font-serif: "Playfair Display", "Georgia", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    padding: 28px clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark svg { width: 100%; height: 100%; display: block; }
+
+  .header-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  @media (min-width: 760px) {
+    .header-note { display: inline; }
+  }
+
+  /* ---------- Layout ---------- */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(16px, 4vw, 48px) clamp(20px, 5vw, 72px) 64px;
+  }
+
+  .contact-grid {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 1.05fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  /* ---------- Left column: trust block ---------- */
+  .trust-column { padding-top: 8px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 18px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  h1.page-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 0 40px;
+  }
+
+  .trust-section {
+    margin-bottom: 40px;
+  }
+
+  .trust-section h2 {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(11,26,58,0.1);
+  }
+
+  .reason-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+
+  .reason-list li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .reason-index {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--gold);
+    background: var(--navy);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reason-copy strong {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .reason-copy span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* Next steps timeline */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .steps li {
+    position: relative;
+    padding-left: 30px;
+    padding-bottom: 22px;
+  }
+
+  .steps li:last-child { padding-bottom: 0; }
+
+  .steps li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--navy);
+  }
+
+  .steps li::after {
+    content: "";
+    position: absolute;
+    left: 9.5px;
+    top: 14px;
+    bottom: -4px;
+    width: 1px;
+    background: rgba(11,26,58,0.18);
+  }
+
+  .steps li:last-child::after { display: none; }
+
+  .steps li strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .steps li span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* Stat + testimonial */
+  .proof-card {
+    background: rgba(11,26,58,0.03);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px 12px 12px 4px;
+    padding: 22px 24px;
+  }
+
+  .proof-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .proof-stat .num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .proof-stat .label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 220px;
+  }
+
+  .proof-quote {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+    line-height: 1.5;
+  }
+
+  .proof-author {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .proof-author span {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Right column: form card ---------- */
+  .form-column { position: relative; }
+
+  .form-card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: clamp(28px, 4vw, 44px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 70%, var(--gold) 100%);
+  }
+
+  .form-card h2 {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 6px 0 6px;
+  }
+
+  .form-card .form-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+  }
+
+  .field .optional-tag {
+    font-weight: 400;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background: #FBFBFD;
+    border: 1px solid rgba(11,26,58,0.16);
+    border-radius: var(--radius-control);
+    padding: 12px 14px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 108px;
+    line-height: 1.5;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #9CA3AF;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(255,200,0,0.35);
+  }
+
+  /* Segmented control */
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #F0F1F5;
+    border-radius: var(--radius-control);
+    padding: 4px;
+  }
+
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .segmented label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    user-select: none;
+  }
+
+  .segmented input:checked + label {
+    background: var(--navy);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(11,26,58,0.25);
+  }
+
+  .segmented input:focus-visible + label {
+    box-shadow: 0 0 0 3px rgba(255,200,0,0.5);
+  }
+
+  /* Consent checkbox */
+  .consent {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
+    margin: 24px 0 28px;
+  }
+
+  .consent input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .consent input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(255,200,0,0.6);
+    outline-offset: 2px;
+  }
+
+  .consent label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  /* Submit button */
+  .submit-btn {
+    width: 100%;
+    background: var(--navy);
+    color: #FFFFFF;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 14px 20px;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    position: relative;
+    transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .submit-btn:hover {
+    background: var(--navy-hover);
+    box-shadow: 0 8px 18px rgba(11,26,58,0.28);
+  }
+
+  .submit-btn:active {
+    transform: translateY(1px);
+  }
+
+  .submit-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,200,0,0.55), 0 8px 18px rgba(11,26,58,0.28);
+  }
+
+  .submit-btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 200ms ease;
+  }
+
+  .submit-btn:hover::after {
+    width: 36px;
+  }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin: 14px 0 0;
+  }
+
+  /* ---------- Success state ---------- */
+  .success-panel {
+    display: none;
+    text-align: left;
+    padding: 12px 0 4px;
+  }
+
+  .success-panel.visible {
+    display: block;
+    animation: fadeUp 420ms ease;
+  }
+
+  .success-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .success-mark svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--gold);
+  }
+
+  .success-panel h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 12px;
+  }
+
+  .success-panel p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    max-width: 420px;
+  }
+
+  .success-panel .eta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 9px 14px;
+    background: rgba(255,200,0,0.14);
+    border: 1px solid rgba(255,200,0,0.4);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .success-panel .eta::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hint-error {
+    font-size: 0.78rem;
+    color: #B42318;
+    margin-top: 6px;
+    display: none;
+  }
+
+  footer.site-footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 22px 20px 30px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="School To Medic home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="34" height="34" rx="8" fill="#0B1A3A"/>
+          <path d="M17 8L26 12.5V15.5L17 20L8 15.5V12.5L17 8Z" stroke="#FFC800" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M11.5 16.8V21C11.5 21 13.8 23 17 23C20.2 23 22.5 21 22.5 21V16.8" stroke="#FFC800" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      School To Medic
+    </a>
+    <span class="header-note">GCSE &amp; A-Level Tuition · Medical School Admissions</span>
+  </header>
+
+  <main>
+    <div class="contact-grid">
+
+      <!-- Left: trust column -->
+      <section class="trust-column">
+        <p class="eyebrow">Get in touch</p>
+        <h1 class="page-title">Let's talk about your next step.</h1>
+        <p class="lede">
+          Whether you're weighing up GCSE support, sharpening A-level results, or
+          preparing a medical school application, a short message is all it takes
+          to start the conversation.
+        </p>
+
+        <div class="trust-section">
+          <h2>Why get in touch</h2>
+          <ul class="reason-list">
+            <li>
+              <span class="reason-index">01</span>
+              <span class="reason-copy">
+                <strong>Honest, subject-specific advice</strong>
+                <span>Tell us where you're at and we'll point you towards the right level of support — no generic sales pitch.</span>
+              </span>
+            </li>
+            <li>
+              <span class="reason-index">02</span>
+              <span class="reason-copy">
+                <strong>Built around UK admissions</strong>
+                <span>From GCSE foundations to UCAT, personal statements and interview practice — we know what selectors look for.</span>
+              </span>
+            </li>
+            <li>
+              <span class="reason-index">03</span>
+              <span class="reason-copy">
+                <strong>A response from a real tutor</strong>
+                <span>Your message reaches our academic team directly, not a call centre queue.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="trust-section">
+          <h2>What happens next</h2>
+          <ol class="steps">
+            <li>
+              <strong>You send your message</strong>
+              <span>Share a little about your goals — a specific subject, exam, or application stage is helpful.</span>
+            </li>
+            <li>
+              <strong>We review and match you</strong>
+              <span>We'll pair you with the right tutor or admissions adviser for your situation.</span>
+            </li>
+            <li>
+              <strong>You hear back within one business day</strong>
+              <span>By email or phone, whichever you'd prefer — with clear next steps.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="proof-card">
+          <div class="proof-stat">
+            <span class="num">92%</span>
+            <span class="label">of our medical school applicants received at least one offer last cycle.</span>
+          </div>
+          <p class="proof-quote">"Our daughter went from dreading chemistry to leading her class — and got into her first-choice medical school."</p>
+          <p class="proof-author">Parent of a Year 13 student <span>· placeholder testimonial</span></p>
+        </div>
+      </section>
+
+      <!-- Right: form -->
+      <section class="form-column">
+        <div class="form-card">
+
+          <form id="contact-form" novalidate>
+            <h2>Send us a message</h2>
+            <p class="form-sub">Fields marked optional aren't required — everything else helps us respond faster.</p>
+
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number <span class="optional-tag">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="07000 000000" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label id="role-label">I am a</label>
+              <div class="segmented" role="radiogroup" aria-labelledby="role-label">
+                <input type="radio" id="role-student" name="role" value="Student" checked>
+                <label for="role-student">Student</label>
+                <input type="radio" id="role-parent" name="role" value="Parent">
+                <label for="role-parent">Parent</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">What would you like help with?</label>
+              <textarea id="message" name="message" placeholder="e.g. Year 12 struggling with A-level chemistry, aiming for medicine at a Russell Group university…" required></textarea>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="consent" name="consent">
+              <label for="consent">I'd like to receive tips and resources by email. Unsubscribe anytime.</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Get in Touch</button>
+            <p class="privacy-note">We'll only use your details to respond to your enquiry.</p>
+          </form>
+
+          <div class="success-panel" id="success-panel">
+            <div class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h2 id="success-heading">Message received, <span id="success-name">there</span>.</h2>
+            <p>Thank you for reaching out to School To Medic. One of our tutors or admissions advisers will read your message and follow up personally.</p>
+            <span class="eta">We'll be in touch within one business day</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; School To Medic. This page is a design mock-up — no data is submitted.
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var successPanel = document.getElementById('success-panel');
+    var successName = document.getElementById('success-name');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var fullNameInput = document.getElementById('fullName');
+      var firstName = (fullNameInput.value || '').trim().split(/\s+/)[0];
+      successName.textContent = firstName || 'there';
+
+      form.style.display = 'none';
+      successPanel.classList.add('visible');
+      successPanel.setAttribute('tabindex', '-1');
+      successPanel.focus();
+    });
+  })();
+</script>
+
+</body>
+</html>
